@@ -13,7 +13,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(
+    onIngresar: (String) -> Unit
+) {
 
     var nombre by remember {
         mutableStateOf("")
@@ -42,10 +44,11 @@ fun LoginScreen() {
 
         Button(
             onClick = {
-
+                onIngresar(nombre)
             },
             enabled = nombre.length >= 3
-        ) {
+        )
+         {
             Text("Ingresar al Sistema")
         }
 

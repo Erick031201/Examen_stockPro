@@ -1,4 +1,9 @@
 package com.example.stockpro.screens
 
-class ReporteScreen {
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun ReporteScreen() {
+    Text("Pantalla Reporte")
 }

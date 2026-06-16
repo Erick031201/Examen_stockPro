@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.stockpro.navigation.AppNavigation
 import com.example.stockpro.ui.theme.StockProTheme
 import com.example.stockpro.screens.LoginScreen
 
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StockProTheme {
-                LoginScreen()
+                AppNavigation()
             }
         }
     }
