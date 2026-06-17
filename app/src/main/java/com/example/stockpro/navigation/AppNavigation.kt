@@ -32,7 +32,10 @@ fun AppNavigation() {
 
         composable("catalogo/{nombre}") {
             CatalogoScreen(
-                viewModel = stockViewModel
+                viewModel = stockViewModel,
+                onReporte = {
+                    navController.navigate("reporte")
+                }
             )
         }
 
@@ -43,7 +46,10 @@ fun AppNavigation() {
         }
 
         composable("reporte") {
-            ReporteScreen()
+            ReporteScreen(
+                viewModel = stockViewModel
+            )
         }
+
     }
 }

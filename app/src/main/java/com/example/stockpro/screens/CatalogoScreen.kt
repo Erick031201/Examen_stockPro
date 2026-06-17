@@ -13,7 +13,9 @@ import com.example.stockpro.viewmodel.StockViewModel
 
 @Composable
 fun CatalogoScreen(
-    viewModel: StockViewModel
+    viewModel: StockViewModel,
+    onReporte: () -> Unit
+
 ) {
 
 
@@ -56,6 +58,16 @@ fun CatalogoScreen(
                 }
             ) {
                 Text("Stock Crítico")
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    onReporte()
+                }
+            ) {
+                Text("Ver Reporte")
             }
         }
 
