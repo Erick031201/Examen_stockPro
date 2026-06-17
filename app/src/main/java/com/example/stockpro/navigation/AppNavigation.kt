@@ -8,11 +8,14 @@ import com.example.stockpro.screens.CatalogoScreen
 import com.example.stockpro.screens.EditarStockScreen
 import com.example.stockpro.screens.LoginScreen
 import com.example.stockpro.screens.ReporteScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.stockpro.viewmodel.StockViewModel
 
 @Composable
 fun AppNavigation() {
 
     val navController = rememberNavController()
+    val stockViewModel: StockViewModel = viewModel() // Esto crea UN SOLO ViewModel compartido para toda la aplicación.
 
     NavHost(
         navController = navController,
@@ -28,11 +31,15 @@ fun AppNavigation() {
         }
 
         composable("catalogo/{nombre}") {
-            CatalogoScreen()
+            CatalogoScreen(
+                viewModel = stockViewModel
+            )
         }
 
         composable("editar/{id}") {
-            EditarStockScreen()
+            EditarStockScreen(
+                viewModel = stockViewModel
+            )
         }
 
         composable("reporte") {

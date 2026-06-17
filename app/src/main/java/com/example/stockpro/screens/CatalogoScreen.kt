@@ -12,9 +12,10 @@ import androidx.compose.ui.unit.dp
 import com.example.stockpro.viewmodel.StockViewModel
 
 @Composable
-fun CatalogoScreen() {
+fun CatalogoScreen(
+    viewModel: StockViewModel
+) {
 
-    val viewModel = remember { StockViewModel() }
 
     var soloCriticos by remember {
         mutableStateOf(false)
