@@ -14,9 +14,9 @@ import com.example.stockpro.viewmodel.StockViewModel
 @Composable
 fun CatalogoScreen(
     viewModel: StockViewModel,
-    onReporte: () -> Unit
-
-) {
+    onReporte: () -> Unit,
+    onEditar: () -> Unit
+){
 
 
     var soloCriticos by remember {
@@ -81,7 +81,10 @@ fun CatalogoScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 4.dp)
-                ) {
+                        .clickable {
+                                    onEditar()
+                        }
+                ){
 
                     Column(
                         modifier = Modifier.padding(12.dp)

@@ -35,6 +35,9 @@ fun AppNavigation() {
                 viewModel = stockViewModel,
                 onReporte = {
                     navController.navigate("reporte")
+                },
+                onEditar ={
+                    navController.navigate("editar/1")
                 }
             )
         }
